@@ -1,4 +1,4 @@
-name: update-news
+.github/workflows/update-news.yml name: update-news
 on:
   schedule:
     - cron: "0 * * * *"
