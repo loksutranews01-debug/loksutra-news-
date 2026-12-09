@@ -1,69 +1,37 @@
 <!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>लोकसूत्र न्यूज़</title>
-<meta name="theme-color" content="#2B3A8C">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#14202E">
 <link rel="icon" href="icon.svg">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F3F5F7;--card:#fff;--ink:#14202B;--mute:#5B6773;--line:#DDE2E8;--acc:#2B3A8C;--accbg:#E6EAF8}
-:root[data-theme=dark]{--bg:#10141C;--card:#192030;--ink:#E8ECF2;--mute:#9AA6B5;--line:#273044;--acc:#9DB0FF;--accbg:#223056}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Mukta,"Noto Sans Devanagari",sans-serif;line-height:1.5}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 14px 0}
-.top{display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:auto}
-h1{margin:0;font-size:1.7rem;font-weight:800;color:var(--acc)}
-h1 small{display:block;font-size:.8rem;font-weight:400;color:var(--mute)}
-button{font:inherit;cursor:pointer}
-#theme{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:4px 12px}
-nav{display:flex;gap:8px;overflow-x:auto;max-width:760px;margin:10px auto 0;padding-bottom:10px;scrollbar-width:none}
-nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:4px 14px}
-nav button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
-main{max-width:760px;margin:auto;padding:12px 14px 40px}
-article{background:var(--card);border-left:4px solid var(--acc);border-radius:6px;padding:12px 14px;margin-bottom:10px}
-article a.t{color:var(--ink);text-decoration:none;font-weight:600;font-size:1.08rem;display:block}
-.meta{margin-top:6px;font-size:.85rem;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap}
-.tag{background:var(--accbg);color:var(--acc);border-radius:10px;padding:0 8px}
-#msg{text-align:center;color:var(--mute);padding:30px 0}
-button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-</style>
-</head>
-<body>
-<header>
- <div class="top"><h1>लोकसूत्र न्यूज़<small>तेज़ ख़बर, साफ़ बात</small></h1><button id="theme" aria-label="डार्क मोड बदलें">डार्क मोड</button></div>
- <nav id="tabs" aria-label="सेक्शन"></nav>
-</header>
-<main><div id="msg">खबरें लोड हो रही हैं…</div><div id="list"></div></main>
+:root{--bg:#EEF2F6;--card:#fff;--ink:#14202E;--mut:#5B6B7C;--acc:#E8891D;--line:#D8E0E8}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1720;--card:#18232F;--ink:#E8EEF4;--mut:#93A3B4;--line:#2A3846}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans Devanagari",system-ui,sans-serif}
+header{background:#14202E;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header img{width:36px;height:36px}header b{font-size:19px}header small{display:block;color:#F4B05A;font-size:12px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:var(--bg);position:sticky;top:60px;z-index:4}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:20px;font:inherit;font-size:15px}
+nav button.on{background:var(--acc);border-color:var(--acc);color:#14202E;font-weight:600}
+main{padding:4px 12px 40px;max-width:720px;margin:auto}
+article{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:12px 14px;margin:10px 0}
+article h2{font-size:18px;margin:0 0 4px;line-height:1.45}article p{margin:4px 0;color:var(--mut);font-size:15px}
+article a{color:var(--ink);text-decoration:none}.meta{font-size:13px;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+</style></head><body>
+<header><img src="icon.svg" alt=""><div><b>लोकसूत्र न्यूज़</b><small>तेज़ ख़बर, साफ़ बात</small></div></header>
+<nav id="tabs"></nav><main id="list"></main>
 <script>
-var items=[],cur="सभी",root=document.documentElement;
-try{var th=localStorage.getItem("th");if(th)root.dataset.theme=th}catch(e){}
-document.getElementById("theme").onclick=function(){
- var d=root.dataset.theme==="dark"?"light":"dark";root.dataset.theme=d;
- try{localStorage.setItem("th",d)}catch(e){}};
-function ago(t){if(!t)return"";var m=Math.round((Date.now()-new Date(t))/6e4);
- if(m<1)return"अभी";if(m<60)return m+" मिनट पहले";var h=Math.round(m/60);
- if(h<24)return h+" घंटे पहले";return Math.round(h/24)+" दिन पहले"}
-function tabs(){var box=document.getElementById("tabs");box.innerHTML="";
- var names=["सभी"];items.forEach(function(i){if(names.indexOf(i.section)<0)names.push(i.section)});
- names.forEach(function(n){var b=document.createElement("button");b.textContent=n;
-  b.setAttribute("aria-pressed",n===cur);b.onclick=function(){cur=n;tabs();show()};box.appendChild(b)})}
-function show(){var l=document.getElementById("list");l.innerHTML="";
- items.filter(function(i){return cur==="सभी"||i.section===cur}).forEach(function(i){
-  var a=document.createElement("article"),t=document.createElement("a");
-  t.className="t";t.textContent=i.title;t.href=i.link;t.target="_blank";t.rel="noopener";
-  var m=document.createElement("div");m.className="meta";
-  var s=document.createElement("span");s.className="tag";s.textContent=i.section;
-  var r=document.createElement("span");r.textContent="स्रोत: "+i.source;
-  var w=document.createElement("span");w.textContent=ago(i.time);
-  m.append(s,r,w);a.append(t,m);l.appendChild(a)})}
-fetch("news.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){
- items=d.items||[];document.getElementById("msg").textContent=items.length?"":"अभी कोई खबर नहीं है।";
- tabs();show()}).catch(function(){document.getElementById("msg").textContent="खबरें नहीं मिलीं। थोड़ी देर बाद फिर खोलें।"});
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
-</script>
-</body>
-</html>
+const T=["ताज़ा","उत्तर प्रदेश","शाहजहांपुर","दिल्ली","बिहार","महाराष्ट्र","हरियाणा","देश","दुनिया","जॉब्स"];
+let data={},cur=T[0];
+const tabs=document.getElementById("tabs"),list=document.getElementById("list");
+T.forEach(t=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{cur=t;show()};tabs.appendChild(b)});
+function esc(s){return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function show(){
+ [...tabs.children].forEach(b=>b.classList.toggle("on",b.textContent===cur));
+ let items=cur==="ताज़ा"?Object.values(data.topics||{}).flat().sort((a,b)=>(b.time||"").localeCompare(a.time||"")).slice(0,30):(data.topics||{})[cur]||[];
+ list.innerHTML=items.length?items.map(n=>`<article><h2><a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a></h2>${n.summary?`<p>${esc(n.summary)}</p>`:""}<div class="meta">स्रोत: ${esc(n.source)} · ${esc(n.ago||"")}</div></article>`).join(""):'<div class="empty">अभी खबरें नहीं हैं। हर घंटे अपने-आप अपडेट होंगी।</div>';
+}
+fetch("news.json?"+Date.now()).then(r=>r.json()).then(d=>{data=d}).catch(()=>{}).finally(show);
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
+</script></body></html>
